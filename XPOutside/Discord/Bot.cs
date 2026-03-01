@@ -30,6 +30,7 @@ public class Bot
         _registry = new CommandRegistry(new List<IDiscordCommand>
         {
             new TaskCommand(_context),
+            new ProfileCommand(_context),
         });
 
         _client.Log += Log;
@@ -46,7 +47,7 @@ public class Bot
 
     private Task Log(LogMessage msg)
     {
-        Console.WriteLine(msg.ToString());
+        Console.WriteLine($"[{msg.Severity}] {msg.Source}: {msg.Message}");
         return Task.CompletedTask;
     }
 

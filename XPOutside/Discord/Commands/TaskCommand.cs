@@ -21,8 +21,8 @@ internal class TaskCommand : IDiscordCommand
     public async Task RegisterAsync(SocketGuild guild)
     {
         var option = new SlashCommandOptionBuilder()
-            .WithName("tipo")
-            .WithDescription("Tipo da tarefa")
+            .WithName("type")
+            .WithDescription("Task type")
             .WithType(ApplicationCommandOptionType.String)
             .WithRequired(true);
 
@@ -31,8 +31,8 @@ internal class TaskCommand : IDiscordCommand
             option.AddChoice(taskType.ToString(), taskType.ToString());
 
         var builder = new SlashCommandBuilder()
-            .WithName("task")
-            .WithDescription("Registra uma atividade")
+            .WithName(Name)
+            .WithDescription("Register a Task")
             .AddOption(option);
 
         await guild.CreateApplicationCommandAsync(builder.Build());
@@ -45,7 +45,7 @@ internal class TaskCommand : IDiscordCommand
 
         if (!Enum.TryParse<TaskType>(taskTypeString, true, out var taskType))
         {
-            await command.RespondAsync("Tipo inválido.");
+            await command.RespondAsync("invalid Type.");
             return;
         }
 
@@ -65,7 +65,7 @@ internal class TaskCommand : IDiscordCommand
         await _context.SaveChangesAsync();
 
         await command.RespondAsync(
-            $"{command.User.Username} ganhou {xp} XP! Total: {user.TotalXp} | Level {user.Level}"
+            $"{command.User.Username} earned {xp} XP! Total: {user.TotalXp} | Level {user.Level}"
         );
     }
 
