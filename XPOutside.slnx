@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="XPOutside.Domain/XPOutside.Domain.csproj" />
+  <Project Path="XPOutside.Infrastructure/XPOutside.Infrastructure.csproj" />
+  <Project Path="XPOutside/XPOutside.csproj" />
+</Solution>
